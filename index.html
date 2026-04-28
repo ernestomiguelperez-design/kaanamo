@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ka'añamo Misiones · Complejo Agroindustrial de Cáñamo</title>
+<meta name="description" content="Primer complejo agroindustrial de cáñamo con integración vertical en Argentina. 219 hectáreas en El Soberbio, Misiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--verde:#2E7D32;--verde-claro:#4CAF50;--dorado:#C8A415;--dorado-claro:#D4AF37;
+--terra:#E65100;--crema:#FFF8E7;--oscuro:#0a1a0a;--fondo:#0d1f0d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:#e8e8d0;background:var(--oscuro);overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--oscuro)}
+::-webkit-scrollbar-thumb{background:var(--dorado);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;
+background:rgba(10,26,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,164,21,.15);transition:all .3s}
+nav.scrolled{padding:10px 40px;background:rgba(10,26,10,.95)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6em;font-weight:700;color:var(--dorado);letter-spacing:3px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:#c8c8b8;text-decoration:none;font-size:.85em;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a:hover{color:var(--dorado)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--dorado);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.menu-toggle{display:none;background:none;border:none;color:var(--dorado);font-size:1.5em;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;
+background:radial-gradient(ellipse at 50% 30%,rgba(46,125,50,.2),transparent 60%),
+radial-gradient(ellipse at 80% 70%,rgba(27,58,27,.4),transparent 55%),
+radial-gradient(circle at 20% 80%,rgba(200,164,21,.08),transparent 50%),
+linear-gradient(180deg,#0a1a0a,#1B3A1B 50%,#0d1f0d)}
+.hero::before{content:'';position:absolute;inset:0;
+background-image:radial-gradient(1.5px 1.5px at 10% 20%,rgba(200,164,21,.3),transparent),
+radial-gradient(1px 1px at 30% 60%,rgba(76,175,80,.2),transparent),
+radial-gradient(1.5px 1.5px at 70% 40%,rgba(200,164,21,.25),transparent),
+radial-gradient(1px 1px at 90% 80%,rgba(76,175,80,.15),transparent);pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:0 20px}
+.hero-logo{width:200px;height:200px;border-radius:50%;overflow:hidden;margin:0 auto 30px;
+box-shadow:0 0 50px rgba(200,164,21,.3),0 0 100px rgba(200,164,21,.1);border:2px solid rgba(200,164,21,.4);background:#fff;
+animation:fadeUp 1.2s ease-out}
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:4.5em;font-weight:700;color:var(--dorado-claro);letter-spacing:6px;
+text-shadow:0 2px 20px rgba(212,175,55,.3);animation:fadeUp 1.4s ease-out}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:1.8em;font-style:italic;color:#e8e8d0;margin-top:10px;
+animation:fadeUp 1.6s ease-out}
+.hero-sub{font-size:.95em;color:rgba(200,164,21,.7);letter-spacing:6px;text-transform:uppercase;margin-top:20px;
+animation:fadeUp 1.8s ease-out}
+.hero-cta{display:inline-block;margin-top:40px;padding:14px 40px;border:1px solid var(--dorado);color:var(--dorado);
+text-decoration:none;font-size:.85em;letter-spacing:3px;text-transform:uppercase;transition:all .3s;
+animation:fadeUp 2s ease-out}
+.hero-cta:hover{background:var(--dorado);color:var(--oscuro)}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+.scroll-indicator span{display:block;width:1px;height:50px;background:linear-gradient(to bottom,transparent,var(--dorado))}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+/* SECTIONS */
+section{padding:100px 60px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2.8em;font-weight:700;color:var(--dorado-claro);text-align:center;margin-bottom:15px}
+.section-line{width:80px;height:2px;background:linear-gradient(to right,transparent,var(--dorado),transparent);margin:0 auto 50px}
+.section-subtitle{text-align:center;font-size:1em;color:rgba(200,164,21,.6);letter-spacing:4px;text-transform:uppercase;margin-bottom:60px}
+
+/* ABOUT */
+.about{background:linear-gradient(180deg,var(--oscuro),#0f280f,var(--oscuro))}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;margin:0 auto;align-items:center}
+.about-text p{font-size:1.05em;line-height:1.8;color:#c8c8b8;margin-bottom:20px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat{background:rgba(46,125,50,.1);border:1px solid rgba(200,164,21,.15);padding:25px;text-align:center;border-radius:8px}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5em;font-weight:700;color:var(--dorado-claro)}
+.stat-label{font-size:.8em;color:#a8a898;letter-spacing:2px;text-transform:uppercase;margin-top:5px}
+
+/* UNITS */
+.units{background:var(--oscuro)}
+.units-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;margin:0 auto}
+.unit-card{background:rgba(30,77,30,.15);border:1px solid rgba(200,164,21,.1);padding:30px 24px;border-radius:8px;
+transition:all .4s;position:relative;overflow:hidden}
+.unit-card:hover{transform:translateY(-6px);border-color:rgba(200,164,21,.4);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.unit-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+background:linear-gradient(90deg,var(--verde),var(--dorado));transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.unit-card:hover::before{transform:scaleX(1)}
+.unit-num{font-family:'Cormorant Garamond',serif;font-size:3em;font-weight:700;color:rgba(200,164,21,.15);position:absolute;top:10px;right:15px}
+.unit-icon{font-size:2em;margin-bottom:12px}
+.unit-name{font-family:'Cormorant Garamond',serif;font-size:1.3em;font-weight:600;color:var(--dorado-claro);margin-bottom:10px}
+.unit-desc{font-size:.88em;color:#a8a898;line-height:1.6}
+
+/* BIODIESEL */
+.biodiesel{background:linear-gradient(180deg,var(--oscuro),#1a2a0a,var(--oscuro));position:relative}
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1100px;margin:0 auto;align-items:center}
+.bio-specs{display:flex;flex-direction:column;gap:16px}
+.bio-spec{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(200,164,21,.1)}
+.bio-spec-label{color:#a8a898;font-size:.9em}
+.bio-spec-value{color:var(--dorado-claro);font-weight:600}
+.bio-badge{display:inline-block;background:rgba(46,125,50,.2);border:1px solid var(--verde);color:var(--verde-claro);
+padding:6px 16px;border-radius:20px;font-size:.8em;margin:4px}
+
+/* ROADMAP */
+.roadmap{background:var(--oscuro)}
+.timeline{max-width:900px;margin:0 auto;position:relative}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--dorado),transparent)}
+.phase{display:flex;align-items:flex-start;margin-bottom:60px;position:relative}
+.phase:nth-child(odd){flex-direction:row;padding-right:52%}
+.phase:nth-child(even){flex-direction:row-reverse;padding-left:52%}
+.phase-dot{position:absolute;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;
+background:var(--dorado);border:3px solid var(--oscuro);box-shadow:0 0 15px rgba(200,164,21,.4);z-index:2}
+.phase-content{background:rgba(30,77,30,.1);border:1px solid rgba(200,164,21,.12);padding:28px;border-radius:8px}
+.phase-label{font-size:.75em;color:var(--terra);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.phase-title{font-family:'Cormorant Garamond',serif;font-size:1.5em;color:var(--dorado-claro);margin-bottom:10px}
+.phase-text{font-size:.9em;color:#a8a898;line-height:1.7}
+
+/* VIDEO */
+.video-section{background:linear-gradient(180deg,var(--oscuro),#0f200f,var(--oscuro));text-align:center}
+.video-container{max-width:800px;margin:0 auto;position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;
+border:1px solid rgba(200,164,21,.2);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-placeholder{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:rgba(10,26,10,.9);color:var(--dorado);font-family:'Cormorant Garamond',serif;font-size:1.5em}
+.video-placeholder span{font-size:.5em;color:#a8a898;margin-top:10px;font-family:'Outfit',sans-serif}
+
+/* TEAM */
+.team{background:var(--oscuro)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1000px;margin:0 auto}
+.team-card{text-align:center;padding:30px 20px}
+.team-role{font-size:.75em;color:var(--terra);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:1.3em;color:var(--dorado-claro);margin-bottom:8px}
+.team-detail{font-size:.85em;color:#a8a898;line-height:1.6}
+
+/* CONTACT */
+.contact-section{background:linear-gradient(180deg,var(--oscuro),#1a3a1a);text-align:center;padding:100px 60px 80px}
+.contact-email{font-family:'Cormorant Garamond',serif;font-size:1.8em;color:var(--dorado-claro);margin-bottom:20px}
+.contact-email a{color:var(--dorado-claro);text-decoration:none;border-bottom:1px solid rgba(200,164,21,.3);transition:border-color .3s}
+.contact-email a:hover{border-color:var(--dorado)}
+.contact-info{font-size:.9em;color:#a8a898;line-height:2}
+.contact-legal{font-size:.75em;color:rgba(160,160,150,.4);margin-top:40px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+/* FOOTER */
+footer{background:rgba(5,13,5,.9);padding:30px 60px;display:flex;justify-content:space-between;align-items:center;
+border-top:1px solid rgba(200,164,21,.1)}
+footer .foot-brand{font-family:'Cormorant Garamond',serif;color:var(--dorado);font-size:1.1em;letter-spacing:2px}
+footer .foot-copy{font-size:.75em;color:rgba(160,160,150,.4)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(10,26,10,.95);
+flex-direction:column;padding:20px;gap:15px}
+.nav-links.open{display:flex}
+.menu-toggle{display:block}
+.hero h1{font-size:2.8em}
+.hero-tagline{font-size:1.3em}
+section{padding:60px 24px}
+.about-grid,.bio-grid{grid-template-columns:1fr;gap:30px}
+.units-grid{grid-template-columns:1fr 1fr}
+.team-grid{grid-template-columns:1fr}
+.phase:nth-child(odd),.phase:nth-child(even){padding:0 0 0 40px;flex-direction:row}
+.timeline::before{left:10px}
+.phase-dot{left:10px}
+footer{flex-direction:column;gap:10px;text-align:center}
+}
+@media(max-width:500px){
+.units-grid{grid-template-columns:1fr}
+.hero h1{font-size:2.2em;letter-spacing:2px}
+.about-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+<div class="nav-logo">KA'AÑAMO</div>
+<button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+<ul class="nav-links">
+<li><a href="#about">Proyecto</a></li>
+<li><a href="#units">Unidades</a></li>
+<li><a href="#biodiesel">Biodiésel</a></li>
+<li><a href="#roadmap">Roadmap</a></li>
+<li><a href="#team">Equipo</a></li>
+<li><a href="#contact">Contacto</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-logo"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADSAOsDASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAAAAIFBgcDBAgBCf/EAD8QAAEDAwIGAAQEBQMCBQUBAAECAwQABREGEgcTITFBURQiYXEIMoGRFSNCobEWUmIzwSTR4fDxQ2Nyc5Ki/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAMEBQIBBv/EADYRAAICAQMBBQYFAwQDAAAAAAABAgMRBBIhMQUTQVFhBiIycZGxFIGhwdEVI/A0QuHxQ1Ji/9oADAMBAAIRAxEAPwDsuiiigDIoyPYpLnikUBlyPYoyPYrFRQGXI9ijI9isVFAZcj2KMj2KxUUBlyPYoyPYrFRQGXI9ijI9isVFAZcj2KMj2KxUUBlyPYoyPYrFRQGXI9ijI9isVFAZcj2KMj2KxUUBlyPYoyPYrFRQGXI9ijI9isVFAZcj2KMisVLb80AqiiigCiiigEueKRS3PFIoAooooAooooAor2q44scZdH8Oz8JcHnJ92UnciBF+Zf3WeyB9+v0rxtJZYbwWPWjcbtboBCZUpCFnsgHKj+grjnUHHzXt7eUtuYbXHL4U1HiNgbU5yApfdQ91Z+mdX2aXpVNyulzBmtkJfSG8KK1dgEjvmoq9RVKWG8HLbxlFyHVcFT3KaZeV/wAlDAptuGrZzTxQ1DbSnwo5Nc/zdea7dui48C0xIaGiVbXkHcpHgnJz+1SPQ3Eafcr0LFfbYYU5ScsqSlW1zHcYI6VLGyO7GGcbsl12q+y5icqDScd/lpE67XWI0p0yIi8n5U8ojP8Aeo3EuQZUV8sgeenalS7kl9tSeZzAeoSal289D3Kx1N5WuZcYgSoLCwD1UhZGRWZniRZtxEyPIj+iAFj+1V7fFzepSwoBXYGo69DvD5PLiOke8VMq4tEErZJ8HQdm1JY7wQm33Jh1w/8A0ydq/wBj1p3rmOLZ7y48kttONrB6KBxg/epGniBe9Bx2WrxIcuDCgpaWVIK1YHf5/Az7qOyuMFnJ3C5vqi+KKr/h1xe0ZrQIYizhAuCjtESWQhaj/wAD2V+nWrBqCMlJZRYPKKKK9AUUUUAUtvzSKW35oBVFFFAFFFFAJc8UilueKRQBRWneLpb7PBVOucpuLGSQFOLPQU1WjXGkrq8lmBfoTri1bEp5mCo+hmo5Wwi8SaTA/rcbRne4hO0ZOVDoPdN8bUFkkW2Tcm7pF+Ci7ue+XAEN47kk9AK5k/ELqa+WfXN9abmPssSWUx2sZAIIycH7Zqtxrya/pprRqUB+0pHMlMYzzl9zk+R9+lZsu0mptbeFkjdiTwSbj7+KKfcp0rTnDmSIlrSC27dkpPOfPnl5/In/AJdz9K58jXCTLlqkSn3ZDj6i4444olSlE9SSfrTlfLAUyZE9u1mLEJyEIUF7E/vmtCNbGlykqblDoAEJ3bf71b72FkckbeeWTa0PQPhEbtjS0f0KUSCfsOtPjTRUgOwpSCpJ3JYU4AD9j3/eq1uw+AcaW6HHCsfISr13Fb1qnpy2pPPQrdnIOelUZ6PK3RZIrGkSa+X65LuCUPvyd7Z+clzcvp9fpVjcP9bNMRGm7rHRckB5LkR544dYUD1we/6eaqW4JgyJqX1zHWpQCQr5RsUPB9042uLcS/8AGtpYmsJ+V7kqxs9Ej6jzXrm64pp4f+eZypc88nSV04p2tM5qLDt4ntEDeouhCyfOEdT+9TFLmn129i4Jksssv7QhSnB+Y/0/euPprdwj3luQwy7yXBuaWvJUMd0/UipBEu8qRbEFjmOqVnO3Ix66dgfrWhRqXLq+pHOxx8DqSUu3wX2WX5bSHXjhpDigCsj17ptOrLIp24MonR0PQUnm8w4H6e/0rmydeH3koemPyJZjICEZWco+n6fSm74uQ7L5gY/lJSSVrScL+hqad+CNXPwRJL5xMvZ1EZyrk8llp08ltlOG/XY+Me6xcR9fr1EiOsNmMylspACjlQ9q8ZzUJuNtvV3mJVGhOqbyE80IIQB5Irec0pIajsqmOvxmTn4f4hvaXfZAPiqdkk44b+fidwlKUsJDDaIj8ueHviFMct1Kkq6g4P8AUkjz9avfhX+JJyx3ePpzWDjsqztp5Lc8pKn2yOyl+Vj696qS/XtyPEbgW0N7EJwt0YJWPJ6dhUXiONyXC7DStKknKnXE+R4+1QVzs3b5LC8v5JZPu+D6YWm4wbtbmLjbZbUuI+gLaeaVlKga2a+enCXjRqDhle2+XNeutiddPxVvX0bQCfmW36X59Gu7tB6usWt9NRtQael/EQ305wobXGleULT/AEqHqtOMtyySRkpIfaKKK6OgpbfmkUtvzQCqKKKAKKKKAS54pFLc8UigI5rbUOlrTb3EagejOpCSfhlp3qV9Mf8AnXI/FXUOkLy9v03p96wSWFEpdju4Q4M/mUkDHf65roDivoK36imSbhqrVqrTb2kKdbjx1JQrlpHVRJ6k1y7epGhorqpdstsxUBRKYjch8rekhPTmKHZKSetZOslPPvdPBeJHPyMV/uN3vdmaclyhIDqgwHXXcnckZ34PXGMgmm2zx7M225GZeLq8HmSOYBhWOmE/1D6dqjN/uL8qYwlERiLDbWSpLQxtQc5/tTldIdkiQGJDamXEJUGnQ3gnaoZSv37FUe5eMefkR4XU3H9K364fyxqO1vDPysJc5eR69GohLtcy03NcC4xloeCv+menT2PBFTGdo/VgtaJltsV4dHQpCYjmCn3+XNaUtuS+mO1qEzob7AKUh5v5kpPg564+9WqLZRXVNenUSTXVETuao7jrgYfWhCRtLah8oWfINa8FiXHPMSvcg5woHp0qZOwIE1kttJWQ4AA9tG4ntnH/AHpsciNw5KYyZZZWle0czsr6kGr9Vya2kkNs/dGxpye86XCpBUc4IxnHqpHYri9AZStpp4PAjcUqICgPBpmUw6HFFlhMsZ6cvsfr0oakBL6lrHIIOEoBKR2/zSyMZrGCSMEpZJxB1IfjIkl6KmQG3dxZdJWkdfOTXVNk0Lo65W51+LbWG5LiQVIyCAcZ6DxXEL0khDWFOpUSMkgEY+4rr/hJe1OrCG30lstJSev9SQMf2qbTwjsaSRxZJSlyRfnaeiahRa5UYlAkcl5l9CQOpKQRjsQRn9aeeH+lrSH77Mv0QzI8ScWoiSdqNgAVk47/AJgKjH4g4vw2pm7sykjnhvmkn+tJyMferUix0p0Tb0KRgOpS64oK99cVLbHMU0uTiLwzJFudk2vJYtUVgQ2VKJQkhLYx6HfxXOXHe+pn3mKlhSllpCuY5tAzk4OAOw6CrXlOhrS17mc4qEh8MghQAQMjt+1c58U5UFd1PJ5ikguDKj1J3V3OPuOJ4nzlDC5cSl1Seepe9Gwg9OlaESSuMXW21Bbb3cbuuP8AzrGxJaP5mUL79FHFP2n49rdktuSnm4bTnflp3KB8ADzn9qz5tQTbRaUY2cy4MkTSDUyzNS3nJrau21LOAn69epq1eFnEC76OkKet7za4646fiWE/KhakdMkDzgf3qL2d2EoPm3C4y0J/luLkSAG8+TjGARWGc3AlXtNpt62WnHElSpG/qtPY5rFnqbXPq1j9CvJZeYnSWhuL0OFazqHXOo1c+4LJi2yK1v5beeiiAMjPjrVv6O1NbdVWr+JWwSEs5xh9soV+xrhbTlzcsrse7WxcZqQ24WwX0h3BHokEAfTFdQ8EuLDeoIr0TUr0OLNQsJaeQEoQ5/x6ea1NLq03sZ7CXmy4qW35pAIIBHY9qW35rTJBVFFFAFFFFAJc8VDOI+tWNLRP5CrfJmYyYjs1LLpT7SD3P3xUzX4rn/8AE5dlKhvR24WllstfK49MWhcr6lKe6QPdVtVY6620ePgprijrC43e5sz0XKdd2iS2lmUyEOMKV1U2AO4Hg9fdQx1DM8PzS26p8D50ja22lSQcJKldxn1WjInPXKSIkG5MR0MMKCHEIwhaicYAJzW9YBKu7SWeTHmpWgtyG3EhBSAO5I/zWC9ye99SCS5zkiU51SLRNmPkL5bhC8HI6ADAxV66d0BIsn4WDeok2T8XJtT8+dHaYQtUgOD5Ubj1SEJGen1qgr7EhyYT8G3Puw4q3eiHCFAHPUZHcdOldafha4qWJ7SUTQWqpcZi4QWgxHku4SzLZA+UZPZQHQg961+6nXWpPhNlvR8ZXVkVtnFJUmx21u3ajjLUqO2hAQytxWQkAhRJABz3qB8R9fy7hHMbUVqj3Bgbg1MQwUPR1Dt5OU+xms3EKBa08Zb3aLCuLHs7UrmMLjAFlorSCSUp7o3d8dqcnrA9Pgfw+UuPEbjbnJMgp3NdfR7rKvAH618ppexNNodR3kMt581+yRr6n2isnW6XVBLp05+5Ubf8Rb5TsVpYjvEYQgFRB+hp0dgPTYyluguqx/X+bp3BqUWKBc7bdNvLWiKh0FAeT8xSD0UnHb/tTnMgvruTjrzLK46nMhxjunPk/U+q+h7/ADJYx88nz0cdSt27c0jDsdDjRAAKUqIz77VlNpRLUVBa3VAYwvuP1qy/9LsPzFNtNrPXOSnaSPtW23pJtxxKmGNqQNpKSSCfdXIWRm1h9SXK6FOuWKY2sFpIXtOSATXSHCzEeXHXGBeCdqnUnpsUpAqCXHTEltfLLZSM9No7fWrL0fZ1xmIkhPR3cgqUD+cAYwf71pVxWCOXU3+MkFUluK822HC4pDKkfRSh8x+3apmpKWLWyl5KdrMUIcaHUk46Y99qwaihNToTa17gULS4kY7KB6D7Vlv6g3B+LZQUOMNfL5ySOgo+iPPFkC1EBB0Tz1sBtDswLDR65ycYx561ztxItakXXYSouLKnCk+AVdK6W1TFXctO2gzWQHUK3qI/rye5/Wqn1Tpp+fqGTLdwhCidpIOAB0AFdTajFyl0PEUuIDragHhhHjAxT7boEQqitrShvftBcV/ST/7zUnj6eC5zceWVIClYwkdTSX7PDivlS+YhrdtSpxOCQfQ+tZOptgm4pkuE0ZnpkV5pMW3w0ptlu3FKVDrJX7P0KqiMxcuRcGpja/8Ax63iUqSOg6dvtUinOtNR/wCSy6zHACStQP8Ac+DTHFe+PkumGw0puO2pSOWSTn6+6y6YYbaXHr+5ysOWEbULbFztcTyXuhSv8i1evoc9AadNOXF+26hQFzl29hkpWl9pre60k+QPfio9A0zOl6XflyLmtBWspREWnqcnO7r+XBHUYptiyp6XzIeeS+pnDKznoUj2fY91L3XLallo84Z9C+DN6s900whNtv8AcbuvG9a54w79x0xt+1T1vzVPfhitVxg6QD67xIkwHOiYchkJMZz+oJPfacgjwQauFvzWzQ261klXQVRRRUx6FFFFAa9wZMmI7HDzjPMQU8xs4UnPkHwa5d/Epwn0zprRj96i3O4fGyn0tgSXgoOE9VZOMjOD1rqaQVhslCQpQHRJOM1zD+LyVeJkKMxLsX8NbSsIanOSeYg5zlOEnAyPYzVTV7NmZI4saSycpXZqQ3GjpkRHGUIyrnI/LgkY2qHQ4HWpZKhO2rRZnqWhEu4kMNPMPb0OoV1K0+QcZyD2zWGyxJ1vbW1I+HlQnD/MSk7myM+U+CB5FRfiUxOs1x2RHW2bc2gLioS7vBK+6kjx/wClUdPi+xQ8Fz/wQKe5qKMU64qhshhSmGkrG0n86gkdyPXr9aZIt+y6tKW1LLq8NtgZPpI+9e2uzrv25ct9ULaAUvuIKkbfO7HUfep7w80XDs0xq63CTHl7nOWwttwFCVEnaT98GtHWX1yg0+fT1L9St06dkV4FlaJsMSz2e3qlgKmNt75TDqNqm1q65bWO469UmnePIXMC2GGwz1x1OU5HlPoea1hLQIrhdWlh9hJHKUAUvNeTu7fpWvbJvxDce1MIW1HGXt+7Py56jPr1Xyup07m93RsyO9lNykx+lraZt7SH8PKSQVpIy4tPbI/3YOPrW+qbBMDkpbZceSkBWB+UkeB2GPfemK9XeIiOhuEI7CMZQrlc14+CSeoH6YppW9EMMImXMJf7hQ3Fas+QgfXyTXC0s8JJ8+ZzveOCUO3FmFbgS4lxXYEDKs+6Xb7i9Fta3XSHiUkpWpQJOft2+1Qa+zwqMhDMhTStuWkvt7MkegCf2NYotxT/AAmRskshCncFBWc/TAxUsKLK+U+T3dJsuCzO26429syHmGiQP+ooJP7VLLSbG2jYq5wkp/8A2ioNw3tUO825Hxl6gxVKA2IcVhZ+4OKkWqNGz4sDm6feg3B8HqhSkgKx9d3mvqtJbupWHktRcmkTb+LabQ1y13SIrb/9wGtC9X7TPwh593hNtq6dXO9UZqNeurdKHMtL8dGN5QzFS8kdfyBY7/eoTMnytqjcrbKiJCt4dcaUpSFHJOB16n+1cajVWVL3IZJ41yfkXVP17ZZrohQY8h9pnKEvbcBXTuPXWmSfNblW0bm1BxBwVpIKgfdQPT91aVbBISw5Hwrp33EezW/Du7UhuQwVurS6nstISB9d2cj9KwNVq9XfNrovIraiW2e1Ie4FtcmyRN5je7uU4OMfT0QOtalw0/Du8RfKfYWQsqL2/JV+v9P3+laUC+OW6C8uXIblR0KCeVGfC1NejkfNWGJdktyUR2DHbXuK8Akbgrrjr569f8VTcLopSlLoQO6WDNM08hNqNp5rjpUC4gkAI3ds5/q7/tTHbuHLlqjyXHJuxMhPLZlJVhpSyfyqI6oPgGpM/duQ24qU+pMZpZcUlGAoqI/KPAOa0mrtMYaXLiyGnm5GEuRXD0UnyCD5AqXT22QliT4Z3G5poi9ndaVZJdrui3YDsN7lTVPOblpaz+ZCiMknH/vNRmTableJDjtjhlq1MhaAtadiGk+Cs+VH9STVpTozL85DqlRJPMKChSVAt+xnPXpk/tTPdLvJKFRWClqOyTtVjDbZ/wBwHlR/tU1eq2ttx5/TJ53zSXqjrbgjfZF30JZkmKpx1qG2iZMLZbQtwJAwkHqo4AyfFWG35qjPw5XHXFz0Db49v/gibRFUtr419TjjzitxJwgHAxnyavCMlaGgl1zmLA+ZW3Gf0r6DTWSnBOX2wXa3mJloooqydhRRRQCHeoxnH1rlr8U0Fh+S2zbdSPXVxTv/AIiC/ODnIPjDYwMfc5FdRSw0WFc/bysEr3HpiuSfxZToBbhM2/SSbbFcf5n8Q5IS7KwCOiB1CPRPf1VbVLMCK74Snwq5WNpTarTBSgpyXEsEhX3IOR96qrUVzF6u21ttCUleEoGdo/frjvVhW83GY+I9tlh9KE5WyWVAp64Hc5pofgMMyJrrcRv4oJU24lbeFIJ84PX6VTpsjU35lemW2XI6cLS7dJKrb/CWVJdZWk73yE7RjwQamV1tMiFpa2tJgw2Wi+gBsOKUoFKCvdnAGMLxUY4X3CPb7pMJOFmIpKCe6VFSc098Vp0pVltZtzrhUnYr5c/L/LKSen2FZlmZ6pRS4Pqb/wDRTeecGybzbLRY3G5LP8VnyFbAjmlLURH18lX17e60rrLdtttiNtyEfDv5bDDYKnCO+0HyD/51B2ZdyU4l64LjuNDG55Pj747/AFqV6N1IbHdI657CJkFxg81K2d5SNxA2eQr/ADirk6luWD5CMWos9i3xLUhbItUZlxDiQ6hThKgPOevf7V47Pul0uHNipjxkknYygneof9xWlGvd7TPfdg/CMsNqXtSS2FqBzjcFdT4prlXyTdl4nt27mtIIS42OUsAeMiuu6jnODuuttG9c5RYkhm6xZbMn86FB3p9wD3FbGlg9NkBL6XG0gdHmyBuBPkeRUSVLlvIUiY/zkDOze5uKQfANPcGSqPFjPQXUJKDhaNxGR9q5uW2OI9S1XpnLCLSeuMeE20y9BcIABDjRyE/oKkmg79eLrdXI646Bbmx1dU6EuJ9HHkH96rizXNMh5PMfQlJ6YKqsxubZ7bYOay7HdkeFFwE/5rM01s9HNvDeT6/Tdh1ypxKfX0RLpUxtpKkJlOFSR+VKSf71FrveYaHy1MaOzH51FP8AjvUMkajuEhxSDcUlG7qkKAz9Ke7c9bbnblsSmGeaBlKx3H391Zu7WsaxFE1fs7TteXyNk662q6xJTEGJtKMjOzCSahi5immH2EOzDIbPytk70E+Pon6dKfZTryDIjR9jTaOm4eqiF1uTbMV1kAuFWTjJAKvZx1NRaScnJqTzk+S7R0T09zrzlm3b7k/8R8W9BiupbUC487hATnuAU9z9KdlyLMLl8WmXNYWUBR5aNqkH2lfUEexVel5LC4wcWXXkDCUgb0g98BA7nB7mpBd39YyoLLsh2WiMEY5bgCBtz3CftWmqllMzLa8ZH+Ld2BJRJkIbnch4bw6na24gg+PePPunm8NWKbDcuttek7FIO9pSyFt48e+nqoTaZlyjx5DUWNHuTjmwAgkNkdTkhR+U9MVtXO4zLYWpr9ubEd1vlraCcOIz629HB9+tQqOxuLXBFJSeNrHxNxxaAWS2EtJLanV9OYo5x4zn7VmaYtzVtSpSlOy8ZMl7ohH0S2Oh+maZmbqtcFuO82y+2AlcZLTWOWo46YHcdaapdxujM1xBYQ1tRuDj3ykD7dar1VuT2rj7nU8tLB0X+GmDZprb0mZOmNcmQrA+NTHQs9OpQFAq+wFdNxVNqZSWlhaMDaoHOR965E/CrqKDFblSL7poz7cuWGhe1Rw78I6QMIX0ylB75x0zXXrJSUAoKSggFJT2I+lbmkgoQwi7p/hF0UUVaJwooooBDoSRhQBHnPauOPxZa9Z1XeIdptkVw2i3SFo+MKCBJeHRWw+UJrsWU0h5lTLo3NrSUqHsHuK5n/FN/qNp2GlzTMGDpG2KHKkqWgpcWe2Up6pHpPnuaq6yTjU2ln5EVye0oPSFzh2i6IuM1HNtjyTHlONIUShPcK6d9pwanF0kadkSmJr78Vy4BBRGlBxPKkNKGd6j7QATg9s1GLnrizxo6W3ry644sZREtsUgq+mSP703cQrFpdu0uyGYYZlOFn+ZzSTzVEFQ9YCen718i6VbapWqUW+P8zjz/P8AI4qjuajjqMNmsd61XrKevSFpkzUvvuCOEEISpsYAUCSO5BNWNc+EPEe36Ol3vUT9uskW1RzJXuf5zqwgH5QlIKeucdTVc3ZCbdChXC1yJDS2HkOIdSFJ5ZBB6K6D9q7W4gE3rhXqCG0zJdEuyuqDjhGPma3D71pStS2tdOn0PoZ093Duuqwcj8NtKWDWerbdpx27XZoXRC3FuR2UBKNqSrqn10xn7VM+OGhOHXC+2W2FEVcrxqS4rHJTJkEIZYSfmcUhPvsP19VIfw76ft3DThdK4n6wiBt5+IFshxYC24/9CUg9d7hx09YqpIFza4h8UFal15PlWqFcX9vP5e5ESOM7UAnsMdM+yTUsXJylzlLj5v8A4I1GGVsil8jxKrQvCWrbFCz5+HST+5FWLwS0HC19drhEVPYt7MHllxtthtTzu7P5QeyRjqevepnwof4D6s1DM0ZpvT0qa7GZUsz5CVgPgdCQvdkH9Bmq312bjwk4maksukYrSrnLhJ+BushwlyLGcGVJSkDBXkY3H1UCqluak8fMsy1Kcdta5I/qG+fwXWV+sdteclQ7fOcjMuq5YK0pOMkhPelo1DMVHLxaP5e/M6f2FWXwl1joOFPsumNI8KLjfXJJbTertIYDrjbqvzqJIO4AknuBitz8UekbLoi+6a1bY7RbkxptwEW4W5xs/DvHuFBIIwSM5x9K6nQnLCRzDWtLbMarcjg/PhIs7vFB6JqDlpU6+DtjJcIztG5O0gZx+aoVqLUbFi1I3YtP6n/1QhpvdLmNMp5Idz0Sjoc4GMn3V/8AH6zcKtM6Htt+1Hp6IxEhS0ORocGIlKpbpQcNHGMp/qOTj5ain4m9P2Fng9A1ZZbPBtk1EiNySzHS3uZeT+RQT0OMj9RXuyDSWHyRV3ycstlTztbz3dpkxGFJV+bMVvr/AP4ojavtqSOZbLTvHT54qQT+2KmHDvVnCe1xbJaToC56kvUtKE3KQqIHUsOKODtGcFI+g7eac/xNaL09o+66cv8AbrOGrZcZwiXCAy9s3eQps9dpIyPXSo/w6yl+5Z/F4lhlbTr1Y5u7fZYrYP5uSpbW7/8AlWKa329NPAhyLcGwen8t9X/fdXR3E/hBwytel7fPckR9NW9mQ2qbNefUtxxsp6NpySNylEDoOnWmLiFwBtzZtU3Tlwas9rC8XR+fJBQ0yRkOJJx82emPrXkU01hsidtNnMo/oUWxbLMytD1vvsuErwS2hSgfBz0Nac60XRcgO/xuPcloJUjnhaQSfJxnP2q0eP3CO2cONGRdUWq+TZsRUhuPIS+Ek/OCUrSR46dqa9E8HdRX/Tp1FcbtA03bC3zm3bigham8dFkDG1P3NTRstit27j1OZVaS1cxITZ0GDzmrxaUyN/zFxG14K+6cgj9q1LNeIJ1zborjjkO0vOqbCXchDLhBCT83YZ+pxU81/wAM9XaOs7eoWZUO/WIpClToC96EJPZSknOE/UEioS8tqfECZcRwMrT8xSn+Wr71w5fE5L4uOH+xW/pWns5rk0WpZ7dp+Iue/BW2y+64VzJD2A3CSEgLCc9txBIqvtQXq3XO9S7pHbioiABiKtwnctCBgKA8E9TSLNYIkK0C6wCp+alLrqW3XlKQ4tBwUHrjO3GD4xTtade2K625xiQ/GDqU/wA2HcooKh7wtIwaz41OqbsrzPw8mvv5dehjW17W15Msr8JWrLNarxIt98dmRTc3A3BfUvEZ1XlCx/uPjNdcMNoaQG20JQhIwEpGAK5s/DVZrjNgyLdcdHMP6MnAyGHnQhSEuE/mQT82OnjtXSEBhMWK3GQta0NJCUlatysDtk+a+u0knKpP79TulNR5M9FFFWSYKKKKAS54qs+K+g42s5rc7UjkuTZbS3vi2iOrb8ZIPlZ747JA+5qzHPFIIB7jNeNZR5KKksM+cnH3Sb+itcxGJ8uIu4yW0vPQ4aChmC2o/I0lR7kAd/1prlsXW7y2IrslLTTKlLQlpAWVKP8AUCrp2+ldCcdeEE3VereJWqpCl7bfbWX7aB/W6lsKI+wSkj9apbT825T7FCdeXGhMLZCW+TlTi8eSB2zjsTWJ2huhiaS8epo9lU128TXMXwNWotNttadffdcekyAnIMl9SlD7DoB+grs7hxcE3PhzYZS070PWpnekjO4BsJIx5zg1yLeltR7ZJacMmS4pvsGvlQfqfddLfh+kSX+DulXFNKSpqHsAI7pC1YNZF8pSp3Seef2NS6CViSXgOOubbpjiVw5NrS8h23ywPhJDA/6DqDhJwO20jBT965v0Vod66cVGOH+r47sVyIlb0lCF7UyGUDILZ9KHn717btW3ngtxdvtruTD0vTUucuQqMleSELUSHmuuARnBHnGDV53F/SPEiJB1FpfUcZm6QTug3JkpD8UkdW3UK6lB7FJ6eqlcZ6Z88wfKfk/UrQluWF18TPaX7jYOM1i0jpfTDFr0f/DXnpT0aGAHXQCEBbnfoQOhOTmq0/Fra3xxist1fZlM2qZAZjSJjaTy0K5qgUlWMA7T2ph4z611zHchWpWu7KqexLS8I2nml7so6hx5ZJA69kD9ahmqtaa71psj6uur1wjMq3NxUJSw0VY6KKU4yfqat11ywpSx09efUiS97MTq3inpbVEDRtks/C1TdriMzmFTVMPpZJiJ6qUV+R0yo9zTP+MOz3a+cPbTOtcZyc1BuzUp4tYUEMlJHM//AB6jr9a5tVd+KcvTp03/AKkvKLIpvl/ChxTn8v8A2bkgq2/TNY1o4izLEzp+RfdTuWVpICIpbe5YA7DsCQPR6V1GMYNNy6HPdTb6F+/jXjyRwhsy3XnHm0XRlRJH5P5Sh/mnrj1CXcvw62WI8pbTC3rVznknPLbJSCr6Yz3rmq5wNc3mL8BeLvqefByDyHw4tBI7HB9U5Ot8S3bGbQdUX1FuLXIENxK1ILePy4welRxnUtq39Gd/h7PI6Y4jWbUekdL2OzcJ7P8ADBVyYanyGEILiIwOVrUpXfPlXqmH8ZrL0iyaL5MdbrP+o2QtSEEpSDgAk+Aao2TdeL7mk1aYVqueLUWuSUGO4HS3/s5mzdjH1pd311xif09EsErUjPwMXlgcyOEOuBsgpC1FOVDoO/fzUlainFqS4yRyqsfOC4vxxNIVpHScNDRBXfW0kY74QRWx+OALRw005b0LUlEq8strQCcKAQSAR5qjdacQuJOs2LfE1O/aJzUKYmYwuO02hYcT26g9vpTvxL4m644h2i3227aQitKts5ExiRFDhwpAxgpyQQRXUUobctcZPO5m/Avf8RVtTP0jofTcwNmNM1Lbo7qQOhSkHIph/G7PfhcKLdZmEFlifdWmlpT2LaEk7cDxnHT6VW/FzjgvXenoVpOlZ9ovttnszochEhJbS62eu5JAVg9aletdWaA4z6DhWa/ama0ffoj6ZC/jBhCXAMK2qOEqSc9OoIqOCcHBvwz6nmx4eUTb8Mfz8B7dbJ1tcftr6ZTO4kEcoqI2lJ6471zFoa0xplsmpiu3BsMvOIQthW8BIUcFSD4xV0664q6V0ZwzY0Fw6uX8bu4i/BsuRFFxtsKB3uqUOm45JAHk1WGi9PN27T6I0+3uOyV/MXY75bdR+oIP6Gob5uFbcuMvj/ou6KvdblLgaUxrzaJL0Zh5icyo8zY0dq0KxjJB8Ed6x/hp0na9acSZFrluJRIUhTsZl9O5mUE9XGl46pJSSQodiO1bGrA/Z479ytd6kb2kEqZmhK1K8HBIBB/eujeCnB2JZ7Tww1hHbUxd2GVu3TpjnJebWsFX1SVBP2NXezFvzNY8Cj2rRGt+6uZPksfhlw8d4dSn4lkusqVp6Wd/8Olr3qhOe21+UnsQfvViN+aRS2/NbaWDOjFRWEKooor09CiiigEueKRS3PFIoDG7HYeQ8060haH07HQR+dJGMH9Ca+fNxi27S+r9VWOW8LfBtN3eYjJccCDsJ3JGe5GMdB4r6FVyj+LbgJqTVWs/9baOgNXH4hhKJ8JLgQ7zEDAcTnorIwD56VV1enV8NrLWkv7ieSjLnrXSzkd2MX3H9wISWYpV/c4qL37X+rpsZq3t6ivwt7DYaZjpe5DaUDsAlFY9TaZ1XpNKBfdL3S1L3YQH45SFjyAe2acrEzpa8RwVOtMOtkKPMkcpxBHX+roaz1VDS87W19SbV61yxu/Q0tPqichMqQ8uQ66n5stBxf23rJ/xS5Vvt63SqHBfbWr8y1Pnr9CE4FPVwhsXDUm+2s/CQ3UZ5vQtrc9JI6VggsT5L7jMSK++ptW3clGAf3qlZfanuXB9X2LHsjV1xhNe/jlPPH7CbMhVtaxHiQGj53MJUT+qs1ZuiLDeNSaMvN2tt95Nxt//AELewylJkgJ3EJx5Az0qCmxzwnfNfgQhjr8TMQg/tnNO+ntTL0khlFs1nYYzjcoSQ6nc4sL2FGOgxjBPSqUk7ZZks/k2fQ6izs/S0bdM4RkmuuH4856/yTq6aO/huptGWx3U9ylIvzimpqkrCeQ4lQStKCO+CT+1a+mtKwLvedRWVd7lSbxDmKYttteuBYMlCT8xCyCCoD+moa7ry34tBe4gAOWd1x6Cpi2qWpta171KJP5iVdetYonEKyRZUuU3re8JlSXjIdeZtSdy3T3UCfyn7Yr38M85Vb+jKK7Uj3Tj38d2H0XjuyukfLgkX8JSnh3Juzz09i6NX1FtwqQdiEFPXI8kHzT3rHR9rtsHVTEWXdBM000w4Zb0klEsrKQoBP8AT1V06nOKrZvVennra5Z27tqR2G498StkxUYU5/vPzZz9a3Lzri0zojduuGo9TymBtIadjowopGE7iDlWPGScVwtLJf8Ajf0LM+2K3NNahYz5S6e7/wDPK4lx65yT7UGjYkGwPX6z3e5SYke2b5bZkkqjy8IUEq/4KC8j7U0aojytNaVs9zYvl5U/c4bcnZzW+W2pSsFJBO8jAJyBio4dYwFQ5rTuqL0w1cWkNTE/w4KS6hGNiTg+MDqOtEzWVsucWLFlaphSG4jKWI5lWkocabSchAWOuPfuvfw7xl1v6Mir7Sg3FTujJbuePDHTleZJNfW+5abjRhIuouipKELQ85b0qjOhScktukkKx2IODUJfuTyFhQhQh7U22Wz+6CKkF21E1e7LGs7N80wxAakGSmPGKmwXSMZO/t08DpTM7YbktJUyGZYPb4Z9Dn+DUOO6l0x9UaeijodVTi9wc8v/ANVx4dBrmXDnk8z4pBB6fzuaP2WDTdNlwktLdltxpaEpypDrGwnHgKScD9qzXduRDdbZkMutFasfO2RWxHgtQNQxjcoyZsHlFbmcJS0rPTcTWhTOTx4nz3bseytFBpfHjKSbw/ujX07qzTFv2uotc22OHG4pQmQj9M4Iqdo1xZ7rDS3FvtrDo8SQthR+hCuh/Q1Br+3oqDFcUsMSHHFqcKkSi44SeuAlPQCmDT1ivmoXFRbPpmdPeUvDbbTW5WP/AIqy9JVqffw1/nqfI6TtSxrCXH0+xY8yErWmo9NaPRhtVzuLbLjzLvNStrPzEd+wya+g0KM1ChsQ2E7WY7aWmx6SkYH9hXKf4ROA2p9M6t/1vrOGm3fDtLTb4C1hToWsYLigOicJyAO/Wusa19Fplp69qKmt1P4izcFLb80ilt+atlQVRRRQBRRRQCXPFIpbnikUAUUUUBQ34kdB6n1dqK3/AOnrfImBbIQ+668EssDJASkHsT1JP2rmXjbwh1BoiNHuF5t7YgKUG23EFBwe5Scfr1r6J1HNb6J05rOIIuoYPxbSUFKUqWdqc+cdiR9apWaPMnOLef0NHSa5Ve7ZFNYx05Xy5Pnfe9W8uHDg2plEgpfLzrRRlGzbtCM/br07U1agv7N1t4YLM2NISQW8qIOPKSR3H36105xR4EM6NtbE7STEq4pcd5bzfw6VKaTjO/oO2Bg1z1JTLRNcZegQk7CQh10EEeQrb0PqseSennhw6eOTX0PYGj1FUbKrW5fL9iINWZAebcnFaGljIUTnHqt6LZGXQHW0obI7cxwbVj/4qRyoMyO0266Gyp3srAIJHjIJr1xqa8osqfbCkp6BxAUnbjIGB1znxXE9bN9GfU0dkUxXMP05GdmyoQoNqaStJVn+UjI/Q09W7S8Rb2xMdaSSCo4BIH0pw05YLi4eSMllJ3LUjI7+AD2FWdpi12yEy2XIRU8pJJUoktoH+CaytTr5uW2Mjap7PorhucOfIaYHDmNBtIkOqSy671UCAohH37CopcYNq/1GmK1BbLDSQkrK+uR3PSprq7WL8OO/GD6HFLSQjYjKdvbAHuoZpiGl90yFsKU4SOWFKyVKPbp9D1qr3tm1zcn5HdWkpcsSgvoTiHoW2SNHN3BaUpUtKiUnHQD6/rVY3nT1u3r5S+W0heHAhGT7wM9zV3T5jcTTSYTqVMBTXLQnp0JPWqqkm3reflT4TslRcPwzLaduU+VE569q7q1Nqx7z6EMNFR73urGSLvaYtYZCW1rU6U7tjmAAPAOPNMi9NLG/4V0B5sbtrajn9x5qXuKS844lMN6O2ofyW3VYPTwc/wDrWjBtbsiWsvyW1JCsqVzkoVn7+Bj960KdXbDLlP6kF/ZuksSSqG203x20xVsyl3OY7vPzKyrYB/Sgnt9TWWLqlbyZiJ0QxmFbFxsglKCMhQUfJVnzThCZYD62mprapSlEIShJcGMePfmpRpXhxqHUz5ct1puM22re+d8NgZSnAWQD0P0FWY3Rsk/cy/z/AIPldX7K6VRlZO3Dfnjj0ILoLR7uprgIltiROe4r+UZLyWW+p6DJ8/SureCHA/Vml9UW3Uc27N2htgn4iAy6XS8MYwT+XB7+cVPdG8DuG1oscJk6bTJeQEOLclrUXFLHXKhnA6+O1WiAAAAMADAFblOke7fY8+XLMDW6+ucI10rGFh8df+/VHteUUVfMcKW35pFLb80AqiiigCiiigEueKRS3PFIoAooooAooooBLzTbzK2XUBbbiSlaT2UD3FVPfPw9cN7g/KlNwZsN19XMSmPIwhtX/FJ/watqio7KoWfGsk9Gqu07zVJx+RyTdOANxtsh9QkSX7e2sKQlxoKdzkkKIR0+lMVw0TCtfLluNKwFYKpCFNbgPt5/Wu06b79Zbfe7O9ap7O6K8goUEnaQD6PisTVdhxsy65YPqdH7XX14V0dy8/E43j3Vi0rV8EjnJSvapK2wlCs9vlHU/ftimq96pm3OA8tLJis707lLGwL9gYBJ+ldNq4B8OVvNuuwp7pbwUhUxWMjyQMZqP3H8PFt56VWu9PNMkqK230lY/wCOMHxWXLsLUVxylufln+Tdq9qtBbN7sx9Wv4ycvotc+4vsvFiSww4ctBZ37seiB1qd2K3i2PCWrltuJAISpQCQn7dTmrgicBpjjaEzr8y3ylHlhltXY4z1yPXalXPgRcZEfktalYSjPQCMUkDH+7JOai/pWsnjMPyyv5LL9pOzVwrP0f8ABSevb6l+K8qMtTqy2MYTkD7CoE86l4pbRJkKfKk7Q4tP2OEj/HvNdLx/wzsmUiRK1O6sqcy82lvA2egffXuex61PdP8AA7hxaHC4LH8Yrckj4twuAEecfXuc+au6fsa7/ckijf7U6Ov4G5fJfycYS9L3bmNojqfuUx5QDUaOyouHJ6YSPX6dql1n4G67uExhUvTMyKFtlaXFNN5PrIKsA9+/0rtm0WCzWhx1y226NGU6QVctAGMDHT1TnWnR2Uox/uSy/Tgw9X7VWTlimCUfXllBcK/w92axT1yb/Aiz4/w/LbbeT828n5lqAJHbtirp01p6y6bgqhWK3MwI6llZQ3nBUfPWnOitOumFfwo+d1Gsu1D/ALks/b6BRRRUpVCiiigClt+aRS2/NAKooooAooooBLnikUtYPSk4Po0B5RXuD6NGD6NAeUV7g+jRg+jQHlFe4Po0YPo0B5RXuD6NGD6NAeUV7g+jRg+jQHlFe4Po0YPo0B5RXuD6NGD6NAeUV7g+jRg+jQHlFe4Po0YPo0B5RXuD6NGD6NAeUV7g+jRg+jQHlLb80nB9GlIB60AqiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigCiiigP/9k=" alt="Ka'añamo""></div>
+<h1>KA'AÑAMO</h1>
+<p class="hero-tagline">Misiones para Misiones</p>
+<p class="hero-sub">Complejo Agroindustrial de Cáñamo · El Soberbio, Misiones</p>
+<a href="#about" class="hero-cta">Conocer el proyecto</a>
+</div>
+<div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<h2 class="section-title">El Proyecto</h2>
+<div class="section-line"></div>
+<div class="about-grid">
+<div class="about-text">
+<p>Ka'añamo Misiones es el primer complejo agroindustrial de cáñamo con integración vertical total en Argentina. Ubicado en El Soberbio, corazón de la selva misionera, el proyecto transforma 219 hectáreas de tierra colorada en una plataforma productiva de 8 unidades de negocio.</p>
+<p>Amparado por la Ley 27.669 de cáñamo industrial, Ka'añamo representa la reconversión productiva más rentable disponible para la región — con márgenes significativamente superiores al tabaco, la soja y la yerba mate tradicional.</p>
+<p>Con compradores institucionales confirmados, respaldo político provincial y un equipo multidisciplinario de 13 profesionales ya operando en terreno, el proyecto avanza desde la semilla hasta el producto final.</p>
+</div>
+<div class="about-stats">
+<div class="stat"><div class="stat-num">219</div><div class="stat-label">Hectáreas</div></div>
+<div class="stat"><div class="stat-num">8</div><div class="stat-label">Unidades de negocio</div></div>
+<div class="stat"><div class="stat-num">13</div><div class="stat-label">Profesionales</div></div>
+<div class="stat"><div class="stat-num">70 ha</div><div class="stat-label">Té ya operativo</div></div>
+</div>
+</div>
+</section>
+
+<!-- UNITS -->
+<section class="units" id="units">
+<h2 class="section-title">8 Unidades de Negocio</h2>
+<div class="section-line"></div>
+<p class="section-subtitle">Diversificación que mitiga riesgo</p>
+<div class="units-grid">
+<div class="unit-card"><div class="unit-num">01</div><div class="unit-icon">🌿</div>
+<div class="unit-name">Semilla y Aceite Gourmet</div>
+<div class="unit-desc">Aceite prensado en frío y harina proteica. Mercado premium de alto valor agregado.</div></div>
+
+<div class="unit-card"><div class="unit-num">02</div><div class="unit-icon">🍵</div>
+<div class="unit-name">Blends Premium</div>
+<div class="unit-desc">Yerba mate, té y flor de cáñamo. Marca registrada INPI Clase 30.</div></div>
+
+<div class="unit-card"><div class="unit-num">03</div><div class="unit-icon">💧</div>
+<div class="unit-name">Terpenos y Esencias</div>
+<div class="unit-desc">Destilación de inflorescencias para cosmética y aromaterapia.</div></div>
+
+<div class="unit-card"><div class="unit-num">04</div><div class="unit-icon">🧶</div>
+<div class="unit-name">Fibra Industrial</div>
+<div class="unit-desc">Fibra larga para textil y papel. Hurd para bioconstrucción.</div></div>
+
+<div class="unit-card"><div class="unit-num">05</div><div class="unit-icon">☕</div>
+<div class="unit-name">Té a Granel</div>
+<div class="unit-desc">70 hectáreas de plantación ya activa. Flujo de caja desde el día uno.</div></div>
+
+<div class="unit-card"><div class="unit-num">06</div><div class="unit-icon">🧱</div>
+<div class="unit-name">Ladrillos Hempcrete</div>
+<div class="unit-desc">Bloques de cáñamo y cal. Capturan CO₂. Demanda regional confirmada.</div></div>
+
+<div class="unit-card"><div class="unit-num">07</div><div class="unit-icon">🌱</div>
+<div class="unit-name">Bonos de Carbono</div>
+<div class="unit-desc">Certificación Verra VCS / Gold Standard. 8-15 t CO₂/ha/año secuestrado.</div></div>
+
+<div class="unit-card"><div class="unit-num">08</div><div class="unit-icon">⛽</div>
+<div class="unit-name">Biodiésel EN 14214</div>
+<div class="unit-desc">Biocombustible certificado. Prima RED III de la Unión Europea.</div></div>
+</div>
+</section>
+
+<!-- BIODIESEL -->
+<section class="biodiesel" id="biodiesel">
+<h2 class="section-title">Biodiésel de Cáñamo</h2>
+<div class="section-line"></div>
+<p class="section-subtitle">La octava unidad que cambia la escala</p>
+<div class="bio-grid">
+<div>
+<p style="font-size:1.05em;color:#c8c8b8;line-height:1.8;margin-bottom:20px">El aceite residual del prensado de semilla alimenta una línea de biodiésel que cumple la norma europea EN 14214. No compite con el uso alimenticio — lo complementa.</p>
+<p style="font-size:1.05em;color:#c8c8b8;line-height:1.8;margin-bottom:20px">La Directiva RED III de la Unión Europea (2023/2413) exige 29% de renovables en transporte para 2030, con primas especiales para biocombustibles de cultivos no alimentarios. El cáñamo califica plenamente.</p>
+<div style="margin-top:20px">
+<span class="bio-badge">EN 14214</span>
+<span class="bio-badge">RED III</span>
+<span class="bio-badge">Cetano 52.9</span>
+<span class="bio-badge">No alimentario</span>
+</div>
+</div>
+<div class="bio-specs">
+<div class="bio-spec"><span class="bio-spec-label">Rendimiento</span><span class="bio-spec-value">800 - 1.500 L/ha</span></div>
+<div class="bio-spec"><span class="bio-spec-label">Norma de calidad</span><span class="bio-spec-value">EN 14214</span></div>
+<div class="bio-spec"><span class="bio-spec-label">Número cetano</span><span class="bio-spec-value">52.9</span></div>
+<div class="bio-spec"><span class="bio-spec-label">Punto nube</span><span class="bio-spec-value">-5°C</span></div>
+<div class="bio-spec"><span class="bio-spec-label">Prima RED III (UE)</span><span class="bio-spec-value">USD 1.80 - 2.20/L</span></div>
+<div class="bio-spec"><span class="bio-spec-label">Co-producto</span><span class="bio-spec-value">Glicerina farma</span></div>
+</div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="roadmap">
+<h2 class="section-title">Roadmap Decenal</h2>
+<div class="section-line"></div>
+<p class="section-subtitle">De 149 hectáreas a 5.000 en cooperativa</p>
+<div class="timeline">
+<div class="phase"><div class="phase-dot"></div>
+<div class="phase-content"><div class="phase-label">Fase 1 · Años 1-3</div>
+<div class="phase-title">149 ha Gourmet</div>
+<div class="phase-text">Foco en aceite gourmet, blends premium y terpenos. 70 ha de té ya operativas. Equipo de 13 profesionales más jornaleros. Primeras exportaciones.</div></div></div>
+
+<div class="phase"><div class="phase-dot"></div>
+<div class="phase-content"><div class="phase-label">Fase 2 · Años 4-6</div>
+<div class="phase-title">1.000 ha Transición</div>
+<div class="phase-text">Expansión vía contratos con productores vecinos. Línea de hempcrete operativa. Planta de fibra. Primer registro Verra VCS para bonos de carbono.</div></div></div>
+
+<div class="phase"><div class="phase-dot"></div>
+<div class="phase-content"><div class="phase-label">Fase 3 · Años 7-10</div>
+<div class="phase-title">5.000 ha Biorefinery Cooperativo</div>
+<div class="phase-text">Cooperativa de 80-120 productores en el triángulo El Soberbio – San Pedro – Bernardo de Irigoyen. Planta de biodiésel operativa. Exportación RED III vía puerto Paranaguá.</div></div></div>
+</div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+<h2 class="section-title">El Documental</h2>
+<div class="section-line"></div>
+<div class="video-container">
+<div class="video-placeholder">
+Próximamente en YouTube
+<span>El documental Ka'añamo Misiones está en producción</span>
+</div>
+</div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+<h2 class="section-title">Equipo</h2>
+<div class="section-line"></div>
+<p class="section-subtitle">13 profesionales en terreno</p>
+<div class="team-grid">
+<div class="team-card"><div class="team-role">Dirección Legal</div>
+<div class="team-name">Dr. Ernesto M. Pérez</div>
+<div class="team-detail">CPACF T°80 F°258 · CFASM T°110 F°275</div></div>
+
+<div class="team-card"><div class="team-role">Asesoría Institucional</div>
+<div class="team-name">Dr. Augusto C. Leguiza</div>
+<div class="team-detail">CSJN T°118 F°175 · Gestor BACO SAS</div></div>
+
+<div class="team-card"><div class="team-role">Dirección Agronómica</div>
+<div class="team-name">Ing. Agr. Alejandro Cheheid</div>
+<div class="team-detail">CPIA 15615*01*01 · Director Técnico</div></div>
+
+<div class="team-card"><div class="team-role">Marketing</div>
+<div class="team-name">Joel Marcos Berengo</div>
+<div class="team-detail">Comunicación y desarrollo de marca</div></div>
+
+<div class="team-card"><div class="team-role">Asesoría Técnica / Regulatoria</div>
+<div class="team-name">Anuar Peche</div>
+<div class="team-detail">Producto y marco normativo</div></div>
+
+<div class="team-card"><div class="team-role">Jefe de Cultivo</div>
+<div class="team-name">Matías Carvajal</div>
+<div class="team-detail">Operaciones de campo y cosecha</div></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+<h2 class="section-title">Contacto</h2>
+<div class="section-line"></div>
+<div class="contact-email"><a href="mailto:kaanamomisiones@gmail.com">kaanamomisiones@gmail.com</a></div>
+<div class="contact-info">
+Ka'añamo Misiones · BACO SAS<br>
+CUIT 30-71748720-2<br>
+Ruta 13 Km 8, El Soberbio<br>
+Departamento San Pedro, Misiones, Argentina
+</div>
+<p class="contact-legal">Este sitio es de carácter informativo y divulgativo. No constituye oferta pública de valores (Ley 26.831). Ka'añamo es marca registrada ante INPI. Ley 27.669 de cáñamo industrial.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="foot-brand">KA'AÑAMO MISIONES</div>
+<div class="foot-copy">© 2026 BACO SAS · El Soberbio, Misiones, Argentina · Misiones para Misiones</div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{e.preventDefault();
+document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+document.querySelector('.nav-links').classList.remove('open')})});
+
+const obs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})},{threshold:.1});
+document.querySelectorAll('.unit-card,.phase,.stat,.team-card,.bio-spec').forEach(el=>{
+el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='all 0.6s ease-out';obs.observe(el)});
+</script>
+</body>
+</html>
